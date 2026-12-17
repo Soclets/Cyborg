@@ -105,7 +105,7 @@ use_score($n);
 
 ## 2.6 Floats
 
-**Rule:** a 32-bit binary float is `f32`, and `f64` is 64-bit. Every float type says which kind it is, straight after the type: `.stable` gives the same bits on every machine, `.fast` allows merged and reordered maths, and `.ieee` allows NaN and infinity. A bare `f64` is refused, asking which. A float can have bounds, like an integer. A `.stable` or `.fast` float can't be NaN or infinity: making one is a failure, a runtime check in `FinalSafe`. It gives the same bits on every machine.
+**Rule:** a 32-bit binary float is `f32`, and `f64` is 64-bit. A float type has a kind: `.stable` gives the same bits on every machine, `.fast` allows merged and reordered maths, and `.ieee` allows NaN and infinity. A bare `f64` is `.stable`, the safest ([1.7](1-programs.md#17-bare-names)), so `.fast` and `.ieee` are the ones written. A float can have bounds, like an integer. A `.stable` or `.fast` float can't be NaN or infinity: making one is a failure, a runtime check in `FinalSafe`. It gives the same bits on every machine.
 
 ```
 let $t: f64.stable[min: -40.0, max: 125.0] = 21.5;
@@ -148,7 +148,7 @@ It takes and gives values 0 or above, written as bounds in its own signature, `[
 let $r: f64.stable = std::math::sqrt($d2);
 ```
 
-**From:** D54, D59, D158, D159, D160, D161, D162, D163, D166, D167, D257, D405, D406, D407, D486.
+**From:** D54, D59, D158, D159, D160, D161, D162, D163, D166, D167, D257, D405, D406, D407, D486, D491.
 
 ## 2.7 Inexact literals: `~`
 

@@ -146,7 +146,7 @@ Shapes in a format hole are labels, so they go in any order.
 
 ## 1.7 Bare names
 
-**Rule:** a bare name is the obvious default. Where no default is obvious, there is no bare name, and you pick a narrowing.
+**Rule:** a bare name is the obvious default, and where a choice exists in the code, leaving it out means the safest option, as a bare `f64` means `f64.stable` (D491). Command-line flags have no defaults ([10.2](10-build-modes.md#102-no-default)).
 
 A default the language or `std` fixes can't be written out. In a collection you write yourself, it can.
 
@@ -158,7 +158,7 @@ let $a: str = "hi";
 
 **Refused:** `str.utf8`, a bare `div` on integers, and a bare `mod`.
 
-**From:** D48, D50, D51, D97, D164.
+**From:** D48, D50, D51, D97, D164, D491.
 
 ## 1.8 Brackets
 
@@ -295,7 +295,7 @@ end comment why_sorted
 
 ## 1.13 Printing: `@std::io::fmt_print`
 
-**Rule:** `std` has one print, `@std::io::fmt_print`, and it's always a format print. It's in `std`'s limb half ([9.3](9-limbs-and-shields.md#93-stds-two-parts)), since it takes any number of values of any type, checks its format while building, and reads its caller's variables for named holes, which a plain function can't. `use @std::io::fmt_print;` shortens it to `fmt_print(…)`. To hand a format to something else, like a logger, `@fmt("…")` makes a format value ([5.7](5-functions.md#57-builtins-)). Its first argument is the writer, where the output goes. On a terminal, that's `os::io::stdout` or `os::io::stderr`, which must say whether they're `.buffered(room: 1024 bytes)`, writing in chunks, or `.unbuffered()`, writing each print straight away. A buffered writer is flushed with `$out.%%flush();` to push output now, and finished with `os::done(Give $out);`, without which the program doesn't compile. On bare metal, the writer is the board's port. Plain text is a format with no holes. A newline is `{newln}` and a tab is `{tab}`, inside the text.
+**Rule:** `std` has one print, `@std::io::fmt_print`, and it's always a format print. It's in `std`'s limb half ([9.3](9-limbs-and-shields.md#93-stds-two-parts)), since it takes any number of values of any type, checks its format while building, and reads its caller's variables for named holes, which a plain function can't. `use @std::io::fmt_print;` shortens it to `fmt_print(…)`. To hand a format to something else, like a logger, `@fmt("…")` makes a format value ([5.7](5-functions.md#57-builtins-)). Its first argument is the writer, where the output goes. On a terminal, that's `os::io::stdout` or `os::io::stderr`, which are unbuffered, writing each print straight away, unless they say `.buffered(room: 1024 bytes)`, writing in chunks (D491). A buffered writer is flushed with `$out.%%flush();` to push output now, and finished with `os::done(Give $out);`, without which the program doesn't compile. On bare metal, the writer is the board's port. Plain text is a format with no holes. A newline is `{newln}` and a tab is `{tab}`, inside the text.
 
 ```
 @std::io::fmt_print(Lend.mut $out, "hi{newln}") ?? crash;
@@ -317,7 +317,7 @@ With `$name` as `"rope"`, `$count` as `3`, `$price` as an `f64.stable` holding `
 
 A literal format is checked when building.
 
-**Refused:** a bare `{` in the text, with `fix: \{`; `\n`, with `fix: {newln}`; `{0}`; mixing plain and numbered holes; more or fewer values than holes; a shape that doesn't apply, like `places:` on an integer; a width with no unit; `zeros` with no width; a shape written twice; an unknown escape; `.stdout` and `.stderr`, since the writer says where output goes, a bare `os::io::stdout()`, asking which kind, a buffered writer never given to `os::done`, and `@std::io::fmt_println`, with `fix: @std::io::fmt_print`.
+**Refused:** a bare `{` in the text, with `fix: \{`; `\n`, with `fix: {newln}`; `{0}`; mixing plain and numbered holes; more or fewer values than holes; a shape that doesn't apply, like `places:` on an integer; a width with no unit; `zeros` with no width; a shape written twice; an unknown escape; `.stdout` and `.stderr`, since the writer says where output goes, a buffered writer never given to `os::done`, and `@std::io::fmt_println`, with `fix: @std::io::fmt_print`.
 
 **From:** D11, D50, D51, D122, D162, D165, D194, D195, D197, D210, D221, D223, D246, D247, D272, D273, and CyborgPL's format print, D461.
 
