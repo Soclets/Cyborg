@@ -23,12 +23,12 @@
 |---|---|---|
 | `Give $x` | `Given` | Ownership moves, and `$x` can't be used afterwards |
 | `Copy $x` | `Given` | The function owns a separate copy, and the caller's is untouched |
-| `Lend $x` | (bare) | Temporary read-only access, and the caller keeps it |
+| `Lend $x` | `Lent` | Temporary read-only access, and the caller keeps it |
 | `Lend.mut $x` | `Lent.mut` | Temporary access that may change it, and nothing else uses it meanwhile |
 
 These are Radium's words, unchanged.
 
-**From:** D2.
+**From:** D2, D181.
 
 ## 6.2 `Give` and `Given`
 
