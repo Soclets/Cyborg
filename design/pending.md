@@ -28,8 +28,8 @@ languages, Flint and Wax, with its own syntax kept only for its speciality.
    entirely"), so it doesn't clash with single backticks for borrow sources (D171). `#` was turned down: it marks an
    exception to a syntax rule only (D490).
 6. **Tankun's fn sketch, other parts:** a `run BEGIN … END run` block separating what describes a procedure (labels,
-   contracts) from what runs; `ret.val` for the result in `ensures` (12.11 lists `result` as a placeholder); and
-   `-> _` for a result type worked out by the compiler (2.20 says types are always written).
+   contracts) from what runs; `ret.val` for the result in `ensures` (12.11 lists `result` as a placeholder).
+   `-> _` is settled: `_` repeats the type written on the left (D503).
 7. **`^$` for a name that can't change**, from the grader idea (D493). Probably moot now that such a name says
    `immut` (D499).
 8. **The symbol rule.** Proposed, not logged: a symbol of several characters is read either as one picture (`->`,
@@ -44,7 +44,8 @@ languages, Flint and Wax, with its own syntax kept only for its speciality.
 10. **Cases to check against D500's three lines:** a bare integer `div` (safest `div.exact`), a bare float-to-integer
     `as` (safest `as.exact`), a bare `map` (likely `map.ordered`, which would undo D138's refusal), and whether writing a default out, as `f64.stable`, is then refused, as `str.utf8` was.
 11. **`< >`'s second job** of naming a borrow's sources, as `LEND from <$a, $b>`: kept or not (D489 left it open).
-12. **Text fill-ins in print text:** Flint marks them `#{…}`, Wax and Cyborg write `{…}`. D489 left it open.
+12. **Text fill-ins** are settled as `#{ }` (D502). Still open: how text holds a literal `#{`. Also open from D503:
+    `_` on a struct's fields.
 13. **The compile-time block** Tankun asked for on 2026-11-22: a block that runs while compiling, can print to the
     build output, and whose result can be baked. Asked whether it's a named block ending in a `return`; never answered.
     Ties in with `ctm` (item 1), since Flint hasn't decided `ctm` on blocks.
@@ -58,7 +59,7 @@ languages, Flint and Wax, with its own syntax kept only for its speciality.
 
 ## Work not done yet
 
-- **Respelling.** The standard and the tests still use the old syntax for D489 to D499: `[ ]` parameters, `{ }`
+- **Respelling.** The standard and the tests still use the old syntax for D489 to D503: `{ }` text fill-ins, `[ ]` parameters, `{ }`
   grouping, `:`/`end` blocks, `Lend`, `==`, `let`, `change`, `fn`, `str`, lowercase own types. The respell waits until
   items 1 to 12 settle, so it's done once.
 - **The oracle's prompt** (`design/oracle-next-round-prompt.md`) covers decisions up to D488 only.

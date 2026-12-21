@@ -150,7 +150,7 @@ Shapes in a format hole are labels, so they go in any order.
 
 1. Left out means the safe, reproducible option, as a bare `f64` means `f64.stable`. Anything else is asked for by name.
 2. If no option is safe there, leaving it out is refused, and the error lists the choices, as for a bare `mod`, or a plain `and` on a secret ([2.22](2-values-and-types.md#222-secrets-secret)).
-3. Memory is always written: who holds a value, who can change it, and where its memory comes from. This is an exception to the first, because being clear about memory is Cyborg's speciality.
+3. Memory is always written: who holds a value, who can change it, where its memory comes from, and its type, which says how much it takes ([2.20](2-values-and-types.md#220-types-are-always-written-and-precogs-pick-precogset_to_best)). This is an exception to the first, because being clear about memory is Cyborg's speciality.
 
 Command-line flags have no defaults ([10.2](10-build-modes.md#102-no-default)).
 
@@ -164,7 +164,7 @@ let $a: str = "hi";
 
 **Refused:** `str.utf8`, a bare `div` on integers, and a bare `mod`.
 
-**From:** D48, D50, D51, D97, D164, D329, D491, D500.
+**From:** D48, D50, D51, D97, D164, D329, D491, D500, D503.
 
 ## 1.8 Brackets
 

@@ -614,7 +614,7 @@ It isn't uninitialized memory, since nothing can read it empty, so it needs no s
 
 ## 2.20 Types are always written, and Precog's pick: `@precog::set_to_best`
 
-**Rule:** every `let` writes its type. There's no type inference in the base language, so a reader never has to work out a type. With `import @precog;` and its `rule` line on in the manifest, `@precog::set_to_best` leaves the type out, and Precog picks the narrowest plain width that holds every value the variable ever holds:
+**Rule:** every `let` writes its type. There's no type inference in the base language: a type says how much memory a value takes, and being clear about memory is Cyborg's speciality, so the type can always be read from the line that makes the value. `_` isn't inference. It repeats what's written on the left, so `-> _` is the parameters' type, and it's refused when nothing on the left answers it, or more than one thing does. With `import @precog;` and its `rule` line on in the manifest, `@precog::set_to_best` leaves the type out, and Precog picks the narrowest plain width that holds every value the variable ever holds:
 
 ```
 import @precog;
@@ -626,7 +626,7 @@ The `@` and the path mark that a limb chose the type. In Precog's mode, a bound 
 
 **Refused:** a `let` with no type and no Precog, asking for one; `:=`, with `fix: =` and a type; and `@precog::set_to_best` on a parameter, a return type or a struct field.
 
-**From:** D50, D215, D216, D265, D277, D283, and CyborgPL's `:=`.
+**From:** D50, D215, D216, D265, D277, D283, D503, and CyborgPL's `:=`.
 
 ## 2.21 SIMD
 
