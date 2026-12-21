@@ -42,10 +42,11 @@ languages, Flint and Wax, with its own syntax kept only for its speciality.
    would undo D448's `return void;`. Failures stay `fails {…}`, not the house's `! {…}`, unless the symbol rule
    changes.
 10. **Cases to check against D500's three lines:** a bare integer `div` (safest `div.exact`), a bare float-to-integer
-    `as` (safest `as.exact`), a bare `map` (likely `map.ordered`, which would undo D138's refusal), and whether writing a default out, as `f64.stable`, is then refused, as `str.utf8` was.
+    `as` (safest `as.exact`), and whether writing a default out, as `f64.stable`, is then refused, as `str.utf8` was.
 11. **`< >`'s second job** of naming a borrow's sources, as `LEND from <$a, $b>`: kept or not (D489 left it open).
 12. **Text fill-ins** are settled as `#{ }` (D502). Still open: how text holds a literal `#{`. Also open from D503:
-    `_` on a struct's fields.
+    `_` on a struct's fields. And from D504: a removed item put back, what each kind of map needs of its keys, and
+    whether `map.any_order` gives the same order on every run.
 13. **The compile-time block** Tankun asked for on 2026-11-22: a block that runs while compiling, can print to the
     build output, and whose result can be baked. Asked whether it's a named block ending in a `return`; never answered.
     Ties in with `ctm` (item 1), since Flint hasn't decided `ctm` on blocks.
@@ -59,7 +60,7 @@ languages, Flint and Wax, with its own syntax kept only for its speciality.
 
 ## Work not done yet
 
-- **Respelling.** The standard and the tests still use the old syntax for D489 to D503: `{ }` text fill-ins, `[ ]` parameters, `{ }`
+- **Respelling.** The standard and the tests still use the old syntax for D489 to D504 (the tests still say `map.hash`): `{ }` text fill-ins, `[ ]` parameters, `{ }`
   grouping, `:`/`end` blocks, `Lend`, `==`, `let`, `change`, `fn`, `str`, lowercase own types. The respell waits until
   items 1 to 12 settle, so it's done once.
 - **The oracle's prompt** (`design/oracle-next-round-prompt.md`) covers decisions up to D488 only.

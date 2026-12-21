@@ -331,17 +331,18 @@ end shield.danger read_file
 
 ## 2.12 Maps
 
-**Rule:** you pick the kind of map, `std::coll::map.hash` or `std::coll::map.ordered`, and its types get labels, `key.type:` and `val.type:`, the way a list's length type is `len.type:`. A bare `key:` or `val:` is always a value, as in a call, so the type says `.type`. The two kind names are placeholders.
+**Rule:** a bare `std::coll::map` keeps the order things were put in, `std::coll::map.sorted` goes through them sorted by key, and `std::coll::map.any_order` promises no order, for speed. Its types get labels, `key.type:` and `val.type:`, the way a list's length type is `len.type:`. A bare `key:` or `val:` is always a value, as in a call, so the type says `.type`.
 
 ```
-std::coll::map.hash<key.type: str, val.type: i32>
+std::coll::map<key.type: str, val.type: i32>
+std::coll::map.sorted<key.type: str, val.type: i32>
 ```
 
 A map owns memory, so it's `must_Give` and ends with `std::coll::map.done(Give $m, alloc: Lend $heap)`, like every owner ([6.9](6-ownership.md#69-must_give)).
 
-**Refused:** `std::coll::map.hash<str, i32>`, a bare `std::coll::map`, and `std::coll::map.hash<key: str, val: i32>`, with `fix: key.type:` and `val.type:`.
+**Refused:** `std::coll::map<str, i32>` and `std::coll::map<key: str, val: i32>`, with `fix: key.type:` and `val.type:`, and `std::coll::map.hash` and `std::coll::map.ordered`, which don't say what order you get.
 
-**From:** D24, D25, D138, D325, D331, D366.
+**From:** D24, D25, D138, D325, D331, D366, D504.
 
 ## 2.13 Labels in `< >`
 
