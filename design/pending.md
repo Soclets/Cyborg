@@ -30,8 +30,8 @@ languages, Flint and Wax, with its own syntax kept only for its speciality.
 6. **Tankun's fn sketch, other parts:** a `run BEGIN … END run` block separating what describes a procedure (labels,
    contracts) from what runs; `ret.val` for the result in `ensures` (12.11 lists `result` as a placeholder); and
    `-> _` for a result type worked out by the compiler (2.20 says types are always written).
-7. **`^$` for a name that can't change**, from the grader idea (D493). Probably moot now that a name without `mut`
-   takes `=` (D495).
+7. **`^$` for a name that can't change**, from the grader idea (D493). Probably moot now that such a name says
+   `immut` (D499).
 8. **The symbol rule.** Proposed, not logged: a symbol of several characters is read either as one picture (`->`,
    `??`, `::`) or as its parts, and parts keep their meaning everywhere. Stacking a symbol makes a new symbol. D494
    removed `!=`, so `!` is free.
@@ -51,9 +51,14 @@ languages, Flint and Wax, with its own syntax kept only for its speciality.
 14. **Older open items:** the failure name for `.%checked_as` (`encoding_failed.bad_bytes`, proposed), `os::done`'s
     group, the clock's names (D473), and whether handlers get their own block (D488).
 
+15. **`immut` elsewhere (D499):** whether parameters, a `for`'s name or a `match`'s ever say it, and how it sits with
+    `ctm` (item 1), as in `ctm $week` against `immut $week`.
+16. **Which house language to follow.** Wax Design Claude reported on 2026-12-21 that Flint is abandoned and Friend is
+    its successor. Asked whether undecided questions follow Wax or Friend; not answered.
+
 ## Work not done yet
 
-- **Respelling.** The standard and the tests still use the old syntax for D489 to D498: `[ ]` parameters, `{ }`
+- **Respelling.** The standard and the tests still use the old syntax for D489 to D499: `[ ]` parameters, `{ }`
   grouping, `:`/`end` blocks, `Lend`, `==`, `let`, `change`, `fn`, `str`, lowercase own types. The respell waits until
   items 1 to 12 settle, so it's done once.
 - **The oracle's prompt** (`design/oracle-next-round-prompt.md`) covers decisions up to D488 only.
