@@ -41,8 +41,8 @@ languages, Flint and Wax, with its own syntax kept only for its speciality.
    `defaults {…}`, and whether a procedure with no result ends at `END` with no `void`, as Wax and Flint do, which
    would undo D448's `return void;`. Failures stay `fails {…}`, not the house's `! {…}`, unless the symbol rule
    changes.
-10. **D491's follow-ons:** a bare integer `div` (safest `div.exact`), a bare float-to-integer `as` (safest
-    `as.exact`), and whether writing a default out, as `f64.stable`, is then refused, as `str.utf8` was.
+10. **Cases to check against D500's three lines:** a bare integer `div` (safest `div.exact`), a bare float-to-integer
+    `as` (safest `as.exact`), a bare `map` (likely `map.ordered`, which would undo D138's refusal), and whether writing a default out, as `f64.stable`, is then refused, as `str.utf8` was.
 11. **`< >`'s second job** of naming a borrow's sources, as `LEND from <$a, $b>`: kept or not (D489 left it open).
 12. **Text fill-ins in print text:** Flint marks them `#{…}`, Wax and Cyborg write `{…}`. D489 left it open.
 13. **The compile-time block** Tankun asked for on 2026-11-22: a block that runs while compiling, can print to the

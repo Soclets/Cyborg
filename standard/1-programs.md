@@ -12,7 +12,7 @@
 | [1.13](#113-printing-stdiofmt_print) | `@std::io::fmt_print` | The one print, a format print |
 | [1.14](#114-spacing) | Spaces | Part of the syntax |
 | [1.6](#16-narrowings-) | `.` | Makes the thing before it more specific |
-| [1.7](#17-bare-names) | Bare names | The obvious default, or nothing |
+| [1.7](#17-bare-names) | Bare names | The safe option, or refused |
 | [1.8](#18-brackets) | `( )`, `[ ]`, `< >`, `{ }` | Runs, describes, fills in, groups |
 | [1.9](#19-labels-) | `:` in brackets | Names a value, and can be narrowed |
 | [1.10](#110-clashing-names-my) | `my::` | A name of yours that clashes |
@@ -146,7 +146,13 @@ Shapes in a format hole are labels, so they go in any order.
 
 ## 1.7 Bare names
 
-**Rule:** a bare name is the obvious default, and where a choice exists in the code, leaving it out means the safest option, as a bare `f64` means `f64.stable` (D491). Command-line flags have no defaults ([10.2](10-build-modes.md#102-no-default)).
+**Rule:** one rule covers every choice left out in code:
+
+1. Left out means the safe, reproducible option, as a bare `f64` means `f64.stable`. Anything else is asked for by name.
+2. If no option is safe there, leaving it out is refused, and the error lists the choices, as for a bare `mod`, or a plain `and` on a secret ([2.22](2-values-and-types.md#222-secrets-secret)).
+3. Memory is always written: who holds a value, who can change it, and where its memory comes from. This is an exception to the first, because being clear about memory is Cyborg's speciality.
+
+Command-line flags have no defaults ([10.2](10-build-modes.md#102-no-default)).
 
 A default the language or `std` fixes can't be written out. In a collection you write yourself, it can.
 
@@ -158,7 +164,7 @@ let $a: str = "hi";
 
 **Refused:** `str.utf8`, a bare `div` on integers, and a bare `mod`.
 
-**From:** D48, D50, D51, D97, D164, D491.
+**From:** D48, D50, D51, D97, D164, D329, D491, D500.
 
 ## 1.8 Brackets
 
