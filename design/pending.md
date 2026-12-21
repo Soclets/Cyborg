@@ -35,12 +35,14 @@ languages, Flint and Wax, with its own syntax kept only for its speciality.
 8. **The symbol rule.** Proposed, not logged: a symbol of several characters is read either as one picture (`->`,
    `??`, `::`) or as its parts, and parts keep their meaning everywhere. Stacking a symbol makes a new symbol. D494
    removed `!=`, so `!` is free.
-9. **House renames still to go through** (Wax Design Claude listed the shared vocabulary): `struct` → `record`,
-   `union.tagged` → `one_of`, `fam.handler` → `group.handler` with `handles {…}`, `interface` and `satisfies` →
-   `requirement` and `meets {…}`, `else if` → Wax's `elif`, `unused` for a name never read, `labels {…}` and
-   `defaults {…}`, and whether a procedure with no result ends at `END` with no `void`, as Wax and Flint do, which
-   would undo D448's `return void;`. Failures stay `fails {…}`, not the house's `! {…}`, unless the symbol rule
-   changes.
+9. **House renames.** Tankun, 2026-12-21: `struct` against Wax's `record` is "not really a specialty there". Proposed
+   and put off ("Later. Save."): take `record` for `struct`, `one_of` for `union.tagged`, `requirement` and
+   `meets {…}` for `interface` and `satisfies`, and `elif` for `else if`, and keep `fam`, since families are
+   Cyborg's own. Layouts stay as narrowings, like `record.packed`. Wax Design Claude confirmed on 2026-12-21 that all
+   four are current in Wax; none has come up for Friend. Separate, since they change how things work: `unused` for a
+   name never read, `labels {…}` and `defaults {…}`, and whether a procedure with no result ends at `END` with no
+   `void`, as Wax and Flint do, which would undo D448's `return void;`. Failures stay `fails {…}`, not the house's
+   `! {…}`, unless the symbol rule changes.
 10. **Cases to check against D500's three lines:** a bare integer `div` (safest `div.exact`), a bare float-to-integer
     `as` (safest `as.exact`), and whether writing a default out, as `f64.stable`, is then refused, as `str.utf8` was.
 11. **`< >`'s second job** of naming a borrow's sources, as `LEND from <$a, $b>`: kept or not (D489 left it open).
@@ -57,6 +59,10 @@ languages, Flint and Wax, with its own syntax kept only for its speciality.
     `ctm` (item 1), as in `ctm $week` against `immut $week`.
 16. **Which house language to follow.** Wax Design Claude reported on 2026-12-21 that Flint is abandoned and Friend is
     its successor. Asked whether undecided questions follow Wax or Friend; not answered.
+
+17. **`must_Give`'s new spelling.** D492 made `Give` into `GIVE`, and Tankun said `must_GIVE` "feels weird". Claude's
+    lean is `record.must_give`, all lowercase: it's a narrowing, which D492 keeps lowercase, and it describes a type,
+    where a screaming word marks a handoff happening there. Not answered.
 
 ## Work not done yet
 
