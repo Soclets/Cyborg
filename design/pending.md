@@ -35,14 +35,11 @@ languages, Flint and Wax, with its own syntax kept only for its speciality.
 8. **The symbol rule.** Proposed, not logged: a symbol of several characters is read either as one picture (`->`,
    `??`, `::`) or as its parts, and parts keep their meaning everywhere. Stacking a symbol makes a new symbol. D494
    removed `!=`, so `!` is free.
-9. **House renames.** Tankun, 2026-12-21: `struct` against Wax's `record` is "not really a specialty there". Proposed
-   and put off ("Later. Save."): take `record` for `struct`, `one_of` for `union.tagged`, `requirement` and
-   `meets {…}` for `interface` and `satisfies`, and `elif` for `else if`. `fam` is settled as
-   `kinds` and `group` (D505). Layouts stay as narrowings, like `record.packed`. Wax Design Claude confirmed on 2026-12-21 that all
-   four are current in Wax; none has come up for Friend. Separate, since they change how things work: `unused` for a
-   name never read, `labels {…}` and `defaults {…}`, and whether a procedure with no result ends at `END` with no
-   `void`, as Wax and Flint do, which would undo D448's `return void;`. Failures stay `fails {…}`, not the house's
-   `! {…}`, unless the symbol rule changes.
+9. **House words, what's left.** `record`, `one_of`, `requirement`, `meets` and `else if` are settled (D506), and so are
+   `kinds` and `group` (D505). Still open, since they change how things work: where a type's `meets` is written, as
+   Wax's `meets {…}` or a line of its own; `unused` for a name never read; `labels {…}` and `defaults {…}`; and
+   whether a procedure with no result ends at `END` with no `void`, as Wax and Flint do, which would undo D448's
+   `return void;`. Failures stay `fails {…}`, not the house's `! {…}`, unless the symbol rule changes.
 10. **Cases to check against D500's three lines:** a bare integer `div` (safest `div.exact`), a bare float-to-integer
     `as` (safest `as.exact`), and whether writing a default out, as `f64.stable`, is then refused, as `str.utf8` was.
 11. **`< >`'s second job** of naming a borrow's sources, as `LEND from <$a, $b>`: kept or not (D489 left it open).
@@ -60,12 +57,9 @@ languages, Flint and Wax, with its own syntax kept only for its speciality.
 16. **Which house language to follow.** Wax Design Claude reported on 2026-12-21 that Flint is abandoned and Friend is
     its successor. Asked whether undecided questions follow Wax or Friend; not answered.
 
-17. **`must_Give`'s new spelling.** D492 made `Give` into `GIVE`, and Tankun said `must_GIVE` "feels weird". Claude's
-    lean is `record.must_give`, all lowercase: it's a narrowing, which D492 keeps lowercase, and it describes a type,
-    where a screaming word marks a handoff happening there. Not answered.
-
+17. Settled: `must_give` (D507).
 18. **Richer units.** Tankun, 2026-12-21: "also add enriching our units even more". Claude's four ideas, 2026-12-22, none
-    answered; Tankun wants the term names (item 9) first:
+    answered; Tankun wanted the term names (item 9) first:
     - **Two units with different names don't mix, even when made of the same thing**, without `as`. Today energy and
       torque, both newtons x meters, can be stored as each other. Ada keeps them apart as two types. Claude's first pick.
     - **Points that know where they start**, so wall-clock time and time since startup can't be subtracted.
@@ -74,7 +68,8 @@ languages, Flint and Wax, with its own syntax kept only for its speciality.
 
 ## Work not done yet
 
-- **Respelling.** The standard and the tests still use the old syntax for D489 to D505 (the tests still say `map.hash`): `fam`, `{ }` text fill-ins, `[ ]` parameters, `{ }`
+- **Respelling.** The standard and the tests still use the old syntax for D489 to D507 (the tests still say `map.hash`): `fam`, `struct`,
+  `union.tagged`, `interface`, `satisfies`, `must_Give`, `{ }` text fill-ins, `[ ]` parameters, `{ }`
   grouping, `:`/`end` blocks, `Lend`, `==`, `let`, `change`, `fn`, `str`, lowercase own types. The respell waits until
   items 1 to 12 settle, so it's done once.
 - **The oracle's prompt** (`design/oracle-next-round-prompt.md`) covers decisions up to D488 only.
