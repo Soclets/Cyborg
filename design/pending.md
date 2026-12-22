@@ -64,8 +64,13 @@ languages, Flint and Wax, with its own syntax kept only for its speciality.
     lean is `record.must_give`, all lowercase: it's a narrowing, which D492 keeps lowercase, and it describes a type,
     where a screaming word marks a handoff happening there. Not answered.
 
-18. **Richer units.** Tankun, 2026-12-21: "also add enriching our units even more". Not said yet whether that means more
-    units, or units that can do more.
+18. **Richer units.** Tankun, 2026-12-21: "also add enriching our units even more". Claude's four ideas, 2026-12-22, none
+    answered; Tankun wants the term names (item 9) first:
+    - **Two units with different names don't mix, even when made of the same thing**, without `as`. Today energy and
+      torque, both newtons x meters, can be stored as each other. Ada keeps them apart as two types. Claude's first pick.
+    - **Points that know where they start**, so wall-clock time and time since startup can't be subtracted.
+    - **Chip units**, like clock ticks, worked out from `milliseconds` while building.
+    - **Smarter printing**, like `1 h 23 min 45 s`, when asked for.
 
 ## Work not done yet
 
