@@ -64,6 +64,9 @@ languages, Flint and Wax, with its own syntax kept only for its speciality.
     lean is `record.must_give`, all lowercase: it's a narrowing, which D492 keeps lowercase, and it describes a type,
     where a screaming word marks a handoff happening there. Not answered.
 
+18. **Richer units.** Tankun, 2026-12-21: "also add enriching our units even more". Not said yet whether that means more
+    units, or units that can do more.
+
 ## Work not done yet
 
 - **Respelling.** The standard and the tests still use the old syntax for D489 to D504 (the tests still say `map.hash`): `{ }` text fill-ins, `[ ]` parameters, `{ }`
