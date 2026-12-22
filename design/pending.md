@@ -37,9 +37,9 @@ languages, Flint and Wax, with its own syntax kept only for its speciality.
    removed `!=`, so `!` is free.
 9. **House words, what's left.** `record`, `one_of`, `requirement`, `meets` and `else if` are settled (D506), and so are
    `kinds` and `group` (D505). Still open, since they change how things work: where a type's `meets` is written, as
-   Wax's `meets {…}` or a line of its own; `unused` for a name never read; `labels {…}` and `defaults {…}`; and
-   whether a procedure with no result ends at `END` with no `void`, as Wax and Flint do, which would undo D448's
-   `return void;`. Failures stay `fails {…}`, not the house's `! {…}`, unless the symbol rule changes.
+   Wax's `meets {…}` or a line of its own; `unused` for a name never read; and `labels {…}` and
+   `defaults {…}`. `void` is gone (D508), which leaves what `?? void` becomes (`?? ignore`, proposed), and whether a
+   `return;` right before `END proc` is refused. Failures stay `fails {…}`, not the house's `! {…}`, unless the symbol rule changes.
    For the respell: 5.8 already says "requirement" in its text for both interfaces and `type_set`s, so with `requirement`
    now the keyword for the first, the text needs another word for the two together. And `meets` on the type itself
    can't cover the interface's own package saying it, which 5.8 allows, so that case needs a line of its own.
@@ -71,8 +71,8 @@ languages, Flint and Wax, with its own syntax kept only for its speciality.
 
 ## Work not done yet
 
-- **Respelling.** The standard and the tests still use the old syntax for D489 to D507 (the tests still say `map.hash`): `fam`, `struct`,
-  `union.tagged`, `interface`, `satisfies`, `must_Give`, `{ }` text fill-ins, `[ ]` parameters, `{ }`
+- **Respelling.** The standard and the tests still use the old syntax for D489 to D508 (the tests still say `map.hash`): `fam`, `struct`,
+  `union.tagged`, `interface`, `satisfies`, `must_Give`, `void`, `{ }` text fill-ins, `[ ]` parameters, `{ }`
   grouping, `:`/`end` blocks, `Lend`, `==`, `let`, `change`, `fn`, `str`, lowercase own types. The respell waits until
   items 1 to 12 settle, so it's done once.
 - **The oracle's prompt** (`design/oracle-next-round-prompt.md`) covers decisions up to D488 only.
