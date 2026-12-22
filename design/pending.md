@@ -40,6 +40,9 @@ languages, Flint and Wax, with its own syntax kept only for its speciality.
    Wax's `meets {…}` or a line of its own; `unused` for a name never read; `labels {…}` and `defaults {…}`; and
    whether a procedure with no result ends at `END` with no `void`, as Wax and Flint do, which would undo D448's
    `return void;`. Failures stay `fails {…}`, not the house's `! {…}`, unless the symbol rule changes.
+   For the respell: 5.8 already says "requirement" in its text for both interfaces and `type_set`s, so with `requirement`
+   now the keyword for the first, the text needs another word for the two together. And `meets` on the type itself
+   can't cover the interface's own package saying it, which 5.8 allows, so that case needs a line of its own.
 10. **Cases to check against D500's three lines:** a bare integer `div` (safest `div.exact`), a bare float-to-integer
     `as` (safest `as.exact`), and whether writing a default out, as `f64.stable`, is then refused, as `str.utf8` was.
 11. **`< >`'s second job** of naming a borrow's sources, as `LEND from <$a, $b>`: kept or not (D489 left it open).
