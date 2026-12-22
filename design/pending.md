@@ -37,8 +37,8 @@ languages, Flint and Wax, with its own syntax kept only for its speciality.
    removed `!=`, so `!` is free.
 9. **House renames.** Tankun, 2026-12-21: `struct` against Wax's `record` is "not really a specialty there". Proposed
    and put off ("Later. Save."): take `record` for `struct`, `one_of` for `union.tagged`, `requirement` and
-   `meets {…}` for `interface` and `satisfies`, and `elif` for `else if`, and keep `fam`, since families are
-   Cyborg's own. Layouts stay as narrowings, like `record.packed`. Wax Design Claude confirmed on 2026-12-21 that all
+   `meets {…}` for `interface` and `satisfies`, and `elif` for `else if`. `fam` is settled as
+   `kinds` and `group` (D505). Layouts stay as narrowings, like `record.packed`. Wax Design Claude confirmed on 2026-12-21 that all
    four are current in Wax; none has come up for Friend. Separate, since they change how things work: `unused` for a
    name never read, `labels {…}` and `defaults {…}`, and whether a procedure with no result ends at `END` with no
    `void`, as Wax and Flint do, which would undo D448's `return void;`. Failures stay `fails {…}`, not the house's
@@ -74,7 +74,7 @@ languages, Flint and Wax, with its own syntax kept only for its speciality.
 
 ## Work not done yet
 
-- **Respelling.** The standard and the tests still use the old syntax for D489 to D504 (the tests still say `map.hash`): `{ }` text fill-ins, `[ ]` parameters, `{ }`
+- **Respelling.** The standard and the tests still use the old syntax for D489 to D505 (the tests still say `map.hash`): `fam`, `{ }` text fill-ins, `[ ]` parameters, `{ }`
   grouping, `:`/`end` blocks, `Lend`, `==`, `let`, `change`, `fn`, `str`, lowercase own types. The respell waits until
   items 1 to 12 settle, so it's done once.
 - **The oracle's prompt** (`design/oracle-next-round-prompt.md`) covers decisions up to D488 only.
